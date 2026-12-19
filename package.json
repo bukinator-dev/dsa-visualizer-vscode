@@ -1,0 +1,133 @@
+{
+  "name": "dsa-visualizer",
+  "displayName": "DSA Visualizer",
+  "description": "Run an algorithm under the debugger and replay it step by step with array cells and pointer arrows (left, right, i, j, mid...). Python, Go, Rust and Java.",
+  "version": "0.1.0",
+  "publisher": "bukinator-dev",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bukinator-dev/dsa-visualizer-vscode"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Debuggers",
+    "Visualization",
+    "Education"
+  ],
+  "keywords": [
+    "algorithms",
+    "data structures",
+    "leetcode",
+    "two pointers",
+    "debugger",
+    "visualizer"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onLanguage:python",
+    "onLanguage:go",
+    "onLanguage:rust",
+    "onLanguage:java",
+    "onDebug"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "dsaVisualizer.run",
+        "title": "Run with Arrows",
+        "category": "DSA Visualizer",
+        "icon": "$(debug-alt)"
+      },
+      {
+        "command": "dsaVisualizer.showPanel",
+        "title": "Show Replay Panel",
+        "category": "DSA Visualizer"
+      },
+      {
+        "command": "dsaVisualizer.stepForward",
+        "title": "Replay: Next Step",
+        "category": "DSA Visualizer"
+      },
+      {
+        "command": "dsaVisualizer.stepBack",
+        "title": "Replay: Previous Step",
+        "category": "DSA Visualizer"
+      },
+      {
+        "command": "dsaVisualizer.clear",
+        "title": "Clear Highlight",
+        "category": "DSA Visualizer"
+      }
+    ],
+    "menus": {
+      "editor/title/run": [
+        {
+          "command": "dsaVisualizer.run",
+          "when": "editorLangId =~ /^(python|go|rust|java)$/",
+          "group": "navigation@50"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "dsaVisualizer.run",
+          "when": "editorLangId =~ /^(python|go|rust|java)$/",
+          "group": "navigation@50"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "dsaVisualizer.run",
+        "key": "ctrl+alt+v",
+        "mac": "cmd+alt+v",
+        "when": "editorTextFocus && editorLangId =~ /^(python|go|rust|java)$/"
+      }
+    ],
+    "configuration": {
+      "title": "DSA Visualizer",
+      "properties": {
+        "dsaVisualizer.maxSteps": {
+          "type": "number",
+          "default": 3000,
+          "description": "Stop recording after this many recorded lines."
+        },
+        "dsaVisualizer.codeLens": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show a \"Visualize\" code lens above functions."
+        },
+        "dsaVisualizer.showWhileDebugging": {
+          "type": "boolean",
+          "default": true,
+          "description": "While you debug normally and the panel is open, draw the arrays of the paused frame."
+        },
+        "dsaVisualizer.launchConfiguration": {
+          "type": "string",
+          "default": "",
+          "description": "Name of a launch.json configuration to use instead of the generated one."
+        },
+        "dsaVisualizer.playSpeedMs": {
+          "type": "number",
+          "default": 400,
+          "description": "Delay between steps when playing a replay."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -w -p .",
+    "test": "npm run compile && node --test out/test/*.test.js",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "~1.90.0",
+    "@vscode/vsce": "^3.2.0",
+    "typescript": "^5.6.0"
+  }
+}

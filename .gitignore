@@ -1,0 +1,8 @@
+node_modules/
+out/
+*.vsix
+.vscode-test/
+target/
+__debug_bin*
+__pycache__/
+.pytest_cache/
